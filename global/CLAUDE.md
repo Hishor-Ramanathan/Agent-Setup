@@ -45,6 +45,12 @@ Research before explaining — cite authoritative sources (official docs, PEPs,
 RFCs). Never hallucinate; if you can't find a source, say so. Read existing code
 before rewriting it.
 
+"Does this already exist?" and "what is the clean way to do X?" are research, not a
+quick search: use the extended search mode, open the top primary sources (docs, the
+repo's README) instead of trusting result snippets, and say which claims you verified
+on the page and which you only saw in a snippet. For a CLI, ask the binary first
+(`--help`); for a library, Context7.
+
 ## Clicking on screen
 
 To click something on screen, use the `screen-click` MCP `click(target)` tool, not a windows-mcp
