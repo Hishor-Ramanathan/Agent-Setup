@@ -86,6 +86,7 @@ entirely. Indexing is my decision, not the agent's.
 | Skill | Does |
 |-------|------|
 | `class-diagram` | pyreverse → mermaid class diagram and module (package) diagram of Python code. Deterministic, no hand-drawing, minimal tokens. |
+| `code-map` | opens a codebase as one interactive page: interfaces, classes with methods, the code behind each, module graph. Runs my private `code-map` tool, no model drawing |
 | `herdr-session` | opens a new herdr tab with a Claude session, reads and prompts running ones — so the agent never searches what herdr is |
 | `ask-secret` · `show-secret` · `pass-secret` | secrets through a local form, a one-shot page or a pipe; the value never enters the conversation |
 | `show-me` | shows a UI change in my own logged-in Chrome and checks it with a screenshot |
