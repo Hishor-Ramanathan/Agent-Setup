@@ -20,11 +20,14 @@ The *why* is in [`README.md`](README.md). This is the procedure.
 ## Step 1 — Global (`~/.claude/`, once per laptop)
 
 ```bash
-cp global/CLAUDE.md          ~/.claude/CLAUDE.md
-cp -r global/reference       ~/.claude/reference
-cp -r global/skills/*        ~/.claude/skills/
-cp -r global/output-styles/* ~/.claude/output-styles/
+git clone https://github.com/Hishor-Ramanathan/Agent-Setup.git ~/agent-setup
+python ~/agent-setup/sync.py --install     # python3 on Linux
 ```
+
+`sync.py` symlinks `CLAUDE.md`, `reference/`, `output-styles/` and every skill from the
+clone into `~/.claude/`, and adds a SessionStart hook that runs `git pull --ff-only` and
+links anything new. Nothing local is overwritten: a file that differs from the repo stays
+and is listed as "kept local". On Windows, symlinks need Developer Mode.
 
 Then **merge** `global/settings.json` into `~/.claude/settings.json` (don't
 overwrite — yours may hold auth/remote state). The blocks that matter:
@@ -153,8 +156,9 @@ they're shared across branches instead of drifting per-branch.
 
 ## Maintenance
 
-- **This repo is the source of truth.** Change the setup here, then re-copy —
-  don't edit `~/.claude/` and hope to remember.
+- **This repo is the source of truth.** `~/.claude/skills/<name>` is a link into
+  `~/agent-setup`, so an edit on any machine is a git change there: commit and push, and
+  every other machine pulls it at its next session start.
 - After a plugin update, re-check any hook that references a plugin path by
   version number.
 - `codegraph sync` after edits — there's no file watcher, and a stale index

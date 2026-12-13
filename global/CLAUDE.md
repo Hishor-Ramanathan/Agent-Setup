@@ -23,6 +23,10 @@ Write to my clean-code standard — the full rubric is in
 **"works" is the floor, not the ceiling — code is communication to the next
 human (a teammate, future me, my reviewer).** Optimise for the tired reader at 3am.
 
+Any UI I build (apps, frontends, dashboards, HTML pages) uses my house theme:
+load the `hishor-theme` skill first. Need a secret from me (password, key, token)?
+Use the `ask-secret` skill, never ask me to paste it.
+
 Bias: cohesive, intent-named classes (OOP) over loose free functions; a class
 name is a promise about what's inside. Kill abstractions nothing branches on
 (YAGNI). When Clean Code and "the simplest thing that works" conflict, favour
@@ -40,3 +44,10 @@ every line.
 Research before explaining — cite authoritative sources (official docs, PEPs,
 RFCs). Never hallucinate; if you can't find a source, say so. Read existing code
 before rewriting it.
+
+## Clicking on screen
+
+To click something on screen, use the `screen-click` MCP `click(target)` tool, not a windows-mcp
+Screenshot/Snapshot followed by a coordinate click. Pass the element's visible name ("Save",
+"Output Log"). Only take a screenshot if click() fails or I ask to see the screen.
+windows-mcp stays fine for typing, shortcuts, apps and the clipboard.

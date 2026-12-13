@@ -2,8 +2,8 @@
 
 _My working belief: **the fastest way to clean code is to abstract it into
 cohesive, intent-named classes.** You should understand what a method is *for*
-just from the class it lives in. This pairs with `clean-code-principles.md` —
-that one is about the small (names, functions); this one is about the shape._
+just from the class it lives in. This pairs with `clean-code-principles.md`
+— that one is about the small (names, functions); this one is about the shape._
 
 **The core promise:** a class name is a contract about what's inside. When you
 read `TocHeadingSource`, you already know every method in it exists to pull

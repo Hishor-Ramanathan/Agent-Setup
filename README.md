@@ -85,7 +85,12 @@ entirely. Indexing is my decision, not the agent's.
 
 | Skill | Does |
 |-------|------|
-| `class-diagram` | pyreverse → mermaid `.md` (renders inline in GitLab MRs) or editable `.drawio`. Deterministic, no hand-drawing, minimal tokens. |
+| `class-diagram` | pyreverse → mermaid class diagram and module (package) diagram of Python code. Deterministic, no hand-drawing, minimal tokens. |
+| `herdr-session` | opens a new herdr tab with a Claude session, reads and prompts running ones — so the agent never searches what herdr is |
+| `ask-secret` · `show-secret` · `pass-secret` | secrets through a local form, a one-shot page or a pipe; the value never enters the conversation |
+| `show-me` | shows a UI change in my own logged-in Chrome and checks it with a screenshot |
+| `hishor-theme` | my house theme for every UI |
+| `work-till-done` | asks everything up front once, then works through to a verified result |
 | `create-worktree` | scaffolds a new git worktree in my umbrella layout (§5) |
 | `find-skills` | searches installed skills when I can't remember the name |
 
@@ -376,7 +381,7 @@ draw every turn — draw at review checkpoints.
 │   ├── settings.json          model, plugins, marketplaces, hooks, statusline
 │   ├── output-styles/         concise.md
 │   ├── reference/             clean-code + OOP rubrics
-│   └── skills/                class-diagram, create-worktree, find-skills
+│   └── skills/                one folder per skill, linked into ~/.claude by sync.py
 └── project-template/          → copy to <project>/.claude/
     ├── CLAUDE.md              fill-in-the-blanks project brief
     ├── settings.json          output style + destructive-action prompts
