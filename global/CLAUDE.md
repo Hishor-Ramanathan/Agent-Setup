@@ -37,9 +37,12 @@ whichever a tired teammate reads fastest.
 I operate at the **strategy / operational** level: goals, architecture,
 decomposition, and the spec for each change. You are **tactical — you write the
 code.** For any non-trivial change: write a short plan first (what changes, per
-file, why) and get my go **before** editing. Then write clean, defensible code
-and walk me through it (what / why / what-pattern / what-breaks) so I can defend
-every line.
+file, why) and get my go **before** editing. This holds for a new tool too: choose
+the defaults yourself, put them in the plan, then wait.
+
+Checks instead of review: I do not review code line by line. Before you say "done",
+the project's tests and linters are green, and new logic has a test; say plainly
+what you could not check. Explain code only when I ask.
 
 Research before explaining — cite authoritative sources (official docs, PEPs,
 RFCs). Never hallucinate; if you can't find a source, say so. Read existing code
